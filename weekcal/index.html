@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f5ef">
+  <meta name="description" content="录入课程、周次和上课时间，预览每周安排，把整个学期导出为日历文件。">
+  <title>课表转日历 · WeekCal</title>
+  <link rel="stylesheet" href="../assets/base.css">
+</head>
+<body>
+<section class="screen week-tone" id="weekcal">
+<a class="skip" href="#weekcal-main">跳到主要内容</a>
+<header class="topbar"><div class="wrap topinner"><a class="brand" href="../index.html" aria-label="折页工具箱首页"><span class="mark" aria-hidden="true"></span><span class="wordmark">FOLDKIT</span></a><nav class="nav" aria-label="导航"><a class="home-link" href="../index.html#catalog">工具目录</a></nav></div></header>
+<main id="weekcal-main" class="wrap work">
+<div class="tool-hero tool-heading"><div><p class="eyebrow project-name">WeekCal</p><h1>课表转日历</h1><p>录入课程、周次和上课时间，预览每周安排，把整个学期导出为日历文件。</p></div><div class="actions"><button id="wc-sample">载入示例</button><button id="wc-clear">新建空课表</button></div></div>
+<div class="workcols"><div class="stack">
+  <section class="panel"><div class="panel-head"><h2>学期设置</h2><span class="pill">北京时间 UTC+8</span></div><label class="field"><span>第一周的周一</span><input type="date" id="wc-term" required></label><p id="wc-term-status" class="notice" role="status"></p></section>
+  <section class="panel"><div class="panel-head"><h2 id="wc-form-title">添加课程</h2></div><form id="wc-form" class="form-grid">
+    <label class="field"><span>课程名称</span><input id="wc-name" maxlength="120" required placeholder="例如 数据可视化"></label>
+    <label class="field"><span>地点（选填）</span><input id="wc-place" maxlength="180" placeholder="例如 理学楼 302"></label>
+    <label class="field"><span>星期</span><select id="wc-day"></select></label>
+    <label class="field"><span>上课频率</span><select id="wc-frequency"><option value="all">每周</option><option value="odd">单周</option><option value="even">双周</option></select></label>
+    <label class="field"><span>上课时间</span><input type="time" id="wc-start" required value="10:00"></label>
+    <label class="field"><span>下课时间</span><input type="time" id="wc-end" required value="11:35"></label>
+    <label class="field span-all"><span>周次范围</span><input id="wc-weeks" required value="1-8" placeholder="例如 1-8,10,12"></label>
+    <div class="actions span-all"><button class="primary" id="wc-submit">添加课程</button><button id="wc-cancel" type="button" hidden>取消编辑</button></div>
+  </form><p class="notice" id="wc-form-status" role="status"></p></section>
+  <section class="panel"><div class="panel-head"><h2>课程列表</h2><span class="micro" id="wc-ncourses"></span></div><div id="wc-list"></div></section>
+</div><div class="stack">
+  <section class="panel highlight"><div class="panel-head"><h2>日历预览</h2><button class="primary" id="wc-export">下载 ICS</button></div>
+  <div class="stats" id="wc-stats"></div><p class="note" id="wc-conflicts"></p><hr class="rule">
+  <label class="field"><span>查看周次</span><select id="wc-preview-week"></select></label><div id="wc-preview"></div>
+  <p class="note">将 .ics 文件导入支持 iCalendar 的日历。建议先建一个「课表」日历，之后可单独管理。</p></section>
+  <p class="note" id="wc-storage" role="status"></p>
+</div></div></main>
+<footer class="wrap foot"><span>折页工具箱 / WeekCal</span><span>浏览器本地运行</span></footer>
+</section>
+<script src="../assets/browser.js"></script>
+<script src="core.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
