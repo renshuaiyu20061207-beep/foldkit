@@ -1,5 +1,7 @@
 # 折页工具箱 · Foldkit
 
+[在线试用折页工具箱](https://renshuaiyu20061207-beep.github.io/foldkit/)
+
 ![三个工具的实际示例输出：一行库存修改、十二次课、两笔结算转账](assets/showcase.png)
 
 三款能离线使用的中文小工具。下载并解压，直接用浏览器打开 `index.html`。首页的工作单可以切换示例，三个工具都可以编辑数据并导出结果。
