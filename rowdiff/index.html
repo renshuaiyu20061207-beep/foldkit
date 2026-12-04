@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f5ef">
+  <meta name="description" content="上传或粘贴两版 CSV、TSV，按唯一编号检查新增、删除和逐格修改。">
+  <title>表格差异对比 · RowDiff</title>
+  <link rel="stylesheet" href="../assets/base.css">
+</head>
+<body>
+<section class="screen row-tone" id="rowdiff">
+<a class="skip" href="#rowdiff-main">跳到主要内容</a>
+<header class="topbar"><div class="wrap topinner"><a class="brand" href="../index.html" aria-label="折页工具箱首页"><span class="mark" aria-hidden="true"></span><span class="wordmark">FOLDKIT</span></a><nav class="nav" aria-label="导航"><a class="home-link" href="../index.html#catalog">工具目录</a></nav></div></header>
+<main id="rowdiff-main" class="wrap work">
+<div class="tool-hero tool-heading"><div><p class="eyebrow project-name">RowDiff</p><h1>表格差异对比</h1><p>上传或粘贴两版 CSV、TSV，按唯一编号检查新增、删除和逐格修改。</p></div><div class="actions"><button id="rd-example">载入示例</button></div></div>
+<section class="panel"><div class="panel-head"><h2>两版表格</h2><span class="micro">UTF-8 CSV 或直接粘贴表格</span></div>
+  <div class="grid2"><div><div class="input-top"><label class="data-label" for="rd-before">原表</label><label class="file-button">选文件<input type="file" id="rd-file-before" accept=".csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values" aria-label="导入原表"></label></div><textarea class="data-input" id="rd-before" rows="5" spellcheck="false"></textarea></div><div><div class="input-top"><label class="data-label" for="rd-after">新表</label><label class="file-button">选文件<input type="file" id="rd-file-after" accept=".csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values" aria-label="导入新表"></label></div><textarea class="data-input" id="rd-after" rows="5" spellcheck="false"></textarea></div></div>
+  <div class="controls"><label class="field"><span>唯一标识列</span><select id="rd-key"></select></label><button class="primary" id="rd-compare">比较两张表</button></div>
+  <p class="notice" id="rd-status" role="status"></p>
+</section>
+<section class="result-panel highlight" id="rd-results" hidden><div class="panel-head"><h2>比较结果</h2><button id="rd-export">下载差异 CSV</button></div>
+  <div class="stats" id="rd-stats"></div><p class="note" id="rd-schema"></p><div class="filters" id="rd-filters" aria-label="按变动类型筛选"></div>
+  <div class="table-scroll"><table><thead><tr><th>状态</th><th>行标识</th><th>字段</th><th>原值</th><th>新值</th></tr></thead><tbody id="rd-body"></tbody></table></div>
+  <p class="empty" id="rd-empty" hidden></p><div class="controls"><button id="rd-more" hidden>显示更多</button><span id="rd-pages" class="micro"></span></div>
+</section></main>
+<footer class="wrap foot"><span>折页工具箱 / RowDiff</span><span>浏览器本地运行</span></footer>
+</section>
+<script src="../assets/browser.js"></script>
+<script src="core.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
