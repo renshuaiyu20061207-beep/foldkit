@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f5ef">
+  <meta name="description" content="对比两版表格、把单双周课表导入日历、算清多人共同开销。三个工具都可以在浏览器里离线使用。">
+  <title>折页工具箱 · Foldkit</title>
+  <link rel="stylesheet" href="assets/base.css">
+</head>
+<body>
+<section class="screen " id="home">
+<a class="skip" href="#home-main">跳到主要内容</a>
+<header class="topbar"><div class="wrap topinner"><a class="brand" href="#home" aria-label="折页工具箱首页"><span class="mark" aria-hidden="true"></span><span class="wordmark">FOLDKIT</span></a><nav class="nav" aria-label="导航"><a href="#catalog">工具目录</a><a href="#help">使用说明</a></nav></div></header>
+<main id="home-main" class="wrap">
+  <div class="hero">
+    <div><p class="eyebrow">表格 · 日历 · 账本</p><h1>折页工具箱</h1><p class="hero-copy">核对一份清单，安排一个学期，算清一次旅行。三个打开就能用的小工具，数据留在你的浏览器里。</p><a class="button primary" href="#catalog">选一个工具</a></div>
+    <div class="stage"><div class="stage-paper">
+      <div class="paper-head"><span class="preview-label">示例工作单</span><span id="home-file" class="mono">changes.csv</span></div>
+      <div aria-live="polite"><h2 id="home-result-title" class="paper-title">清单变动</h2><div class="preview-lines" id="home-lines"></div></div>
+      <div class="preview-tabs" aria-label="切换工作单示例"><button data-demo="rowdiff" aria-pressed="true">对表</button><button data-demo="weekcal" aria-pressed="false">排课</button><button data-demo="splittab" aria-pressed="false">分账</button></div>
+    </div></div>
+  </div>
+  <section class="catalog" id="catalog" aria-labelledby="catalog-title"><div class="section-head"><h2 id="catalog-title">工具目录</h2></div><div class="cards"><article class="card row-tone"><div class="card-head"><span class="tool-icon" aria-hidden="true"><i class="glyph glyph-grid"></i></span><span class="project-name">RowDiff</span></div><h3>表格差异对比</h3><p>按编号对齐两版表。哪一行新增、哪一格改过，一眼看清。</p><div class="card-foot"><a href="rowdiff/index.html">打开对比工具</a><span class="mono">CSV / TSV</span></div></article>
+<article class="card week-tone"><div class="card-head"><span class="tool-icon" aria-hidden="true"><i class="glyph glyph-cal"></i></span><span class="project-name">WeekCal</span></div><h3>课表转日历</h3><p>填好单双周和地点，把一学期的课一次导入手机日历。</p><div class="card-foot"><a href="weekcal/index.html">打开课表工具</a><span class="mono">ICS</span></div></article>
+<article class="card split-tone"><div class="card-head"><span class="tool-icon" aria-hidden="true"><i class="glyph glyph-bill"></i></span><span class="project-name">SplitTab</span></div><h3>多人分账</h3><p>聚餐、门票、打车各算各的，最后合并成一张转账清单。</p><div class="card-foot"><a href="splittab/index.html">打开分账工具</a><span class="mono">CNY / TXT</span></div></article></div></section>
+  <details class="help" id="help"><summary>怎么离线使用？数据会保存在哪里？</summary><p>下载后用浏览器打开工具箱首页即可使用。对表数据仅在当前页面保留。课表和账本会在浏览器允许时保存本机草稿，换设备时可带走导出的日历或结算单。</p></details>
+</main>
+<footer class="wrap foot"><span>折页工具箱</span><span>浏览器本地运行</span></footer>
+</section>
+<script src="assets/browser.js"></script>
+<script src="rowdiff/core.js"></script>
+<script src="weekcal/core.js"></script>
+<script src="splittab/core.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

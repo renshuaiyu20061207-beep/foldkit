@@ -1,0 +1,13 @@
+{
+  "name": "foldkit",
+  "version": "1.0.0",
+  "private": true,
+  "description": "中文本地工具箱 · CSV 对比、课表日历、多人分账",
+  "scripts": {
+    "test": "node --test rowdiff/test/core.test.cjs weekcal/test/core.test.cjs splittab/test/core.test.cjs",
+    "bundle": "node scripts/export.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
