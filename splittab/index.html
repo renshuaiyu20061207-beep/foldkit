@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f5ef">
+  <meta name="description" content="记录谁垫了钱、哪些人参与分摊，直接得到精确到分的转账清单。">
+  <title>多人分账 · SplitTab</title>
+  <link rel="stylesheet" href="../assets/base.css">
+</head>
+<body>
+<section class="screen split-tone" id="splittab">
+<a class="skip" href="#splittab-main">跳到主要内容</a>
+<header class="topbar"><div class="wrap topinner"><a class="brand" href="../index.html" aria-label="折页工具箱首页"><span class="mark" aria-hidden="true"></span><span class="wordmark">FOLDKIT</span></a><nav class="nav" aria-label="导航"><a class="home-link" href="../index.html#catalog">工具目录</a></nav></div></header>
+<main id="splittab-main" class="wrap work">
+<div class="tool-hero tool-heading"><div><p class="eyebrow project-name">SplitTab</p><h1>多人分账</h1><p>记录谁垫了钱、哪些人参与分摊，直接得到精确到分的转账清单。</p></div><div class="actions"><button id="st-sample">载入示例</button><button id="st-clear">新建空账本</button></div></div>
+<div class="workcols"><div class="stack">
+  <section class="panel"><div class="panel-head"><h2>一起分账的人</h2><span class="micro" id="st-npeople"></span></div><div class="chips" id="st-people"></div>
+  <form class="controls" id="st-person-form"><label class="field"><span>成员名字</span><input id="st-person" maxlength="40" required placeholder="例如 小林"></label><button>添加成员</button></form><p class="notice" id="st-person-status" role="status"></p></section>
+  <section class="panel"><div class="panel-head"><h2 id="st-form-title">记一笔开销</h2><span class="pill">人民币 CNY</span></div>
+  <form id="st-form" class="form-grid"><label class="field span-all"><span>用途</span><input id="st-title" maxlength="120" required placeholder="例如 返程打车"></label>
+  <label class="field"><span>金额（元）</span><input id="st-amount" type="text" inputmode="decimal" required placeholder="0.00"></label><label class="field"><span>垫付人</span><select id="st-payer" required></select></label>
+  <fieldset class="span-all"><legend class="legend">参与分摊的人</legend><div class="chips" id="st-checks"></div></fieldset>
+  <div class="actions span-all"><button id="st-submit" class="primary">记入账本</button><button id="st-cancel" type="button" hidden>取消编辑</button></div></form><p class="notice" id="st-form-status" role="status"></p></section>
+  <section class="panel"><div class="panel-head"><h2>开销明细</h2><span class="micro" id="st-nexpenses"></span></div><div id="st-items"></div></section>
+</div><div class="stack">
+  <section class="panel highlight"><div class="panel-head"><h2>账本合计</h2></div><p class="big-sum" id="st-total"></p><hr class="rule">
+  <h2>转账清单</h2><div id="st-transfers"></div><div class="controls"><button id="st-download" class="primary">下载结算单</button><button id="st-copy">复制结算单</button></div><p id="st-copy-status" class="notice" role="status"></p><textarea id="st-copy-text" rows="6" aria-label="可复制的结算单" readonly hidden></textarea></section>
+  <section class="panel"><div class="panel-head"><h2>每个人的账</h2></div><div class="table-scroll"><table><thead><tr><th>成员</th><th>已垫付</th><th>应分摊</th><th>净额</th></tr></thead><tbody id="st-balances"></tbody></table></div><p class="note">正数表示应收，负数表示应付。不能整除的余分，按参与者在成员名单中的顺序每人多分一分。</p></section>
+  <p class="note" id="st-storage" role="status"></p></div></div></main>
+<footer class="wrap foot"><span>折页工具箱 / SplitTab</span><span>浏览器本地运行</span></footer>
+</section>
+<script src="../assets/browser.js"></script>
+<script src="core.js"></script>
+<script src="ui.js"></script>
+</body>
+</html>
